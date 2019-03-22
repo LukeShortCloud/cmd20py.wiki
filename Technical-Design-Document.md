@@ -1,9 +1,11 @@
 # cmd20py Technical Design Document
 
 ## Revision History
+
 |Version|Date|Description|Author|
 |-------|----|-----------|------|
-|0.0|2019-03-02|Initial Draft| m33k|
+| 1.0 | 2019-04-05 | Initial agreed-upon first draft| Luke Short (ekultails), m33k |
+| 0.0 | 2019-03-02 | Initial draft | m33k |
 
 ---   
 
@@ -22,7 +24,11 @@
       |Database Architecture|Database backend stack description|
       |Deployment|How to deploy the application|
       |Troubleshooting|Issues and work-around|
-
+  - 1.4 Team Members
+    - | Member | Role |
+      | --- | --- |
+      | Luke Short (ekultails) | Team Lead, Developer |
+      | m33k | Developer |
 
 ### 2. Design Overview
   - 2.1 Approach
