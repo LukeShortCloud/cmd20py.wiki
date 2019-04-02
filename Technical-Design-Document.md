@@ -71,6 +71,8 @@
     
 ### 3. Diagram
 
+![](https://github.com/ekultails/cmd20py/blob/master/cmd20py_diagram.png)
+
 ### 4. Application Architecture
 
 ### 5. Database Architecture
