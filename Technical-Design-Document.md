@@ -4,7 +4,8 @@
 
 |Version|Date|Description|Author|
 |-------|----|-----------|------|
-| 0.5 | 2019-04-05 | Documented all technical design document revisions so far | Luke Short (ekultails) |
+| 0.6 | 2019-04-05.2 | Added API interface information. | Luke Short (ekultails) |
+| 0.5 | 2019-04-05.1 | Documented all technical design document revisions so far | Luke Short (ekultails) |
 | 0.4 | 2019-04-02 | Added diagram/flowchart | Luke Short (ekultails) |
 | 0.3 | 2019-03-22 | Added team members | Luke Short (ekultails) |
 | 0.2 | 2019-03-18 | Design overview started | m33k |
@@ -32,6 +33,7 @@
     - | Member | Role |
       | --- | --- |
       | Luke Short (ekultails) | Team Lead, Developer |
+      | jlozadad | Developer |
       | m33k | Developer |
 
 ### 2. Design Overview
@@ -56,10 +58,51 @@
           - date
           - time
       - Interface
-        - REST API should be able to present the following information via an endpoint
-          - Two numbers generated, date, and time
-          - Generate two numbers, 
-            - and if API is used to generate, log IP and username.
+        - REST API
+          - All POST calls to the API will log: IP address, username (if authenticated), and ISO date/time.
+          - `/v1/roll` POST
+            - Inputs = A list of dictionaries.
+              - `sides` = The maximum number the random number can be / the number of sides that should be on the virtual dice. By default, cmd20py will convert this value to an integer. However, a string can be passed to allow for custom dice type names via plugins.
+              -  `rolls` = The amount of times that random number should be generated / the random number should be generated.
+              - `dice` (optional) = A custom dice plugin to use. Default: cmd20py.
+
+            ```
+            ---
+             - sides: <STR>
+               rolls: <INT>
+               dice: <STR>
+            ```
+
+            - Outputs = A list of results of each dice roll.
+
+            ```
+            ---
+            - <INT>
+            ```
+
+          - `/v1/history` GET
+            - Inputs = None.
+            - Outputs = A list of dictionaries containing information about the previous client requests dice rolls via `/v1/roll`.
+              - `sides` = The value provided by the client.
+              - `rolls` = The value provided by the client.
+              - `dice` = The dice plugin used.
+              - `result` = The result of the dice roll.
+              - `date` = The ISO date/time of the original request.
+              - `user` = The uesrname of the authenticated user that made the request. Default: None.
+              - `ipv4` = The IPv4 of the client that made the request. Default: None.
+              - `ipv6` = The IPv6 of the client that made the request. Default: None.
+
+            ```
+            ---
+             - sides: <INT>
+               rolls: <INT>
+               result: <INT>
+               date: <STR>
+               user: <STR>
+               ipv4: <STR>
+               ipv6: <STR>
+            ```
+
   - 2.2 Architectural Goals and Constraints
     - The goals of this app is to provide a user with a virtual way of rolling dice while being able to keep track of what two numbers were given and when. The constraint this application solves relates to using physical dice, where someone would need to keep track of the numbers by hand. By storing the number pairs in a database, all users can focus on the game they are playing.
   - 2.3 Guiding Principles
