@@ -4,8 +4,12 @@
 
 |Version|Date|Description|Author|
 |-------|----|-----------|------|
-| 1.0 | 2019-04-05 | Initial agreed-upon first draft| Luke Short (ekultails), m33k |
-| 0.0 | 2019-03-02 | Initial draft | m33k |
+| 0.5 | 2019-04-05 | Documented all technical design document revisions so far | Luke Short (ekultails) |
+| 0.4 | 2019-04-02 | Added diagram/flowchart | Luke Short (ekultails) |
+| 0.3 | 2019-03-22 | Added team members | Luke Short (ekultails) |
+| 0.2 | 2019-03-18 | Design overview started | m33k |
+| 0.1 | 2019-03-02.2 | Introduction started | m33k |
+| 0.0 | 2019-03-02.1 | Initial draft | m33k |
 
 ---   
 
