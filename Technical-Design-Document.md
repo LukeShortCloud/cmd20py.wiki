@@ -4,6 +4,7 @@
 
 |Version|Date|Description|Author|
 |-------|----|-----------|------|
+| 0.7 | 2019-04-24 | Added details about the application architecture in section 4. Also added place holders for sections 5-7. | m33k |
 | 0.6 | 2019-04-05.2 | Added API interface information. | Luke Short (ekultails) |
 | 0.5 | 2019-04-05.1 | Documented all technical design document revisions so far | Luke Short (ekultails) |
 | 0.4 | 2019-04-02 | Added diagram/flowchart | Luke Short (ekultails) |
@@ -121,17 +122,27 @@
 ![](https://github.com/ekultails/cmd20py/blob/master/cmd20py_diagram.png)
 
 ### 4. Application Architecture
+  - Note: See Diagram in section three for visuals.
+  - Interactions of the components:
+    - Users will interact with the web app. 
+    - The web interacts with the API. 
+    - The API will interact with the cmd20py library.
+    - The cmd20py library interacts with two databases; Cassandra and MariaDB. The library also with the GUI to allow the runtime as desktop applications.
 
 ### 5. Database Architecture
+  - The Database architecture will be expanded on when the design of the database takes place.
 
 ### 6. Deployment
+  - Deployment of this application is to be determined by the team.
 
 ### 7. Troubleshooting
+  - Will be added as we encounter trouble.
 
 
 #### Appendix A: Acronyms, Abbreviations, Terms, and Definitions
 
 #### Appendix B: Products & Tools
+  - OS: Linux
 
 #### Appendix C: Configuration Files
 
