@@ -4,6 +4,7 @@
 
 |Version|Date|Description|Author|
 |-------|----|-----------|------|
+| 0.8 | 2019-04-25 | Added more design pattern details, updated output formats, and added configuration files. | Luke Short (ekultails) |
 | 0.7 | 2019-04-24 | Added details about the application architecture in section 4. Also added place holders for sections 5-7. | m33k |
 | 0.6 | 2019-04-05.2 | Added API interface information. | Luke Short (ekultails) |
 | 0.5 | 2019-04-05.1 | Documented all technical design document revisions so far | Luke Short (ekultails) |
@@ -14,6 +15,7 @@
 | 0.0 | 2019-03-02.1 | Initial draft | m33k |
 
 ---   
+
 
 ### 1. Introduction
   - 1.1 Purpose
@@ -37,6 +39,7 @@
       | jlozadad | Developer |
       | m33k | Developer |
 
+
 ### 2. Design Overview
   - 2.1 Approach
     - The approach taken to bring this project from idea to a working application.
@@ -45,19 +48,11 @@
         - Be written in Python 3.x
         - Include an API
       - Design: Basic design of cmd20py
-        - Create class to generate two integers between 1-6
-        - Prompt user to roll the dice
-        - If the user agrees to roll the dice, print the two integers
-        - Store the following in a database: Two numbers generated, date, and time (can be used later to generate reports)
-      - Database: Database design
-        - DB Name: diceappdb
-        - DB tables:
-          - num_pair?
-        - Rows of num_pair
-          - id
-          - nums
-          - date
-          - time
+        - Create class to generate one integer, between 1-6 by default
+        - Prompt user and ask how many dice to roll the dice (GUI only)
+        - Store the following in a database: Generated numbers, date, and time (can be used later to generate reports)
+      - Database Design
+          - All dice results will be saved to a time-series NoSQL database.
       - Interface
         - REST API
           - All POST calls to the API will log: IP address, username (if authenticated), and ISO date/time.
@@ -78,7 +73,11 @@
 
             ```
             ---
-            - <INT>
+            results_total: <INT>
+            results_all:
+              - <INT1>
+              - <INT2>
+              - <INT3>
             ```
 
           - `/v1/history` GET
@@ -87,7 +86,8 @@
               - `sides` = The value provided by the client.
               - `rolls` = The value provided by the client.
               - `dice` = The dice plugin used.
-              - `result` = The result of the dice roll.
+              - `results_total` = The result of the dice roll.
+              - `results_all` = The individual results of each dice roll.
               - `date` = The ISO date/time of the original request.
               - `user` = The uesrname of the authenticated user that made the request. Default: None.
               - `ipv4` = The IPv4 of the client that made the request. Default: None.
@@ -95,9 +95,11 @@
 
             ```
             ---
-             - sides: <INT>
+             - sides: <STR>
                rolls: <INT>
-               result: <INT>
+               dice: <STR>
+               results_total: <INT>
+               results_all: <ARRAY_INT>
                date: <STR>
                user: <STR>
                ipv4: <STR>
@@ -114,9 +116,9 @@
     - 2.3.3 Standards-Based
       - The application will comply with an official programming language, Python. It will also comply with industry standards such as HTML5
   - 2.4 Design Patterns
-    - WIP (Needs to be discussed)
-    - 
-    
+    - Test-driven development
+
+
 ### 3. Diagram
 
 ![](https://github.com/ekultails/cmd20py/blob/master/cmd20py_diagram.png)
@@ -130,10 +132,24 @@
     - The cmd20py library interacts with two databases; Cassandra and MariaDB. The library also with the GUI to allow the runtime as desktop applications.
 
 ### 5. Database Architecture
-  - The Database architecture will be expanded on when the design of the database takes place.
+  - NoSQL (CassandraDB)
+      - Dice History Table
+          - `sides` (str)
+          - `rolls` (int)
+          - `dice` (str)
+          - `results_total` (int)
+          - `results_all` (array of int)
+          - `date` (str)
+          - `user` (str)
+          - `ipv4` (str)
+          - `ipv6` (str)
+   
 
 ### 6. Deployment
-  - Deployment of this application is to be determined by the team.
+  - Deployment will be handled by Ansible playbooks.
+     - Playbooks: {install,uninstall}_{container,flatpak,baremetal}.yml
+  - Packaged as container on DockerHub, library to PyPI, and GUI application to FlatHub.
+
 
 ### 7. Troubleshooting
   - Will be added as we encounter trouble.
@@ -141,13 +157,32 @@
 
 #### Appendix A: Acronyms, Abbreviations, Terms, and Definitions
 
+
 #### Appendix B: Products & Tools
-  - OS: Linux
+  - Operating systems: RHEL/CentOS 7, Fedora >= 28
+
 
 #### Appendix C: Configuration Files
 
+-  /etc/cmd20py/cmd20py.conf = The primary configuration file.
 
+    ```
+    ---
+    sides = The number of sides. Default: `6`.
+    plugin_dir = The directory plugin to use. Default: `/etc/cmd20py/plugins.d/`.
+    dice = The default plugin to use. Default: `cmd20py`.
+    ```
 
+- /etc/cmd20py/plugins.d/`<PLUGIN_NAME>`.conf
 
-- Note: This TDD is based off of a [sample TDD from Deliotte](https://www.sampletemplates.com/business-templates/design-document.html) which was use to learn more about writing TDD before an application is built. We do not claim it as our own TDD template design.
+    ```
+    ---
+    - dice = A dictionary of sides.
+        - name=  The name of the individual dice.
+          side_types = `int` or `str`. Default: `int`.
+          sides = An array of values for each side of the dice.
+    ```
 
+---
+
+Note: This TDD is based off of a [sample TDD from Deliotte](https://www.sampletemplates.com/business-templates/design-document.html) which was use to learn more about writing TDD before an application is built. We do not claim it as our own TDD template design.
